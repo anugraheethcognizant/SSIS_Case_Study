@@ -8,6 +8,8 @@
         <UseWinAuth>false</UseWinAuth>
         <WinAuthUserName />
         <WinAuthDomain />
+        <ServerName>CFD1CBEA0566569</ServerName>
+        <PathOnServer>/SSISDB/SSIS_Case_Study/SSIS_Case_Study</PathOnServer>
         <Run64BitRuntime>false</Run64BitRuntime>
         <UserIDs />
         <UserPasswords />

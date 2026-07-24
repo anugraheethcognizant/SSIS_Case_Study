@@ -11,40 +11,46 @@
   DTS:LocaleID="16393"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="24"
-  DTS:VersionGUID="{DDC6DF79-E64E-45D9-8FAF-3FC58341A32B}">
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{85A01330-D675-42AA-A59E-0CB2AB0995A4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+      DTS:refId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
       DTS:CreationName="OLEDB"
-      DTS:DTSID="{3D5E2F63-1AB1-4CEC-874D-7F2CA34675EB}"
-      DTS:ObjectName="130CCAAEA948594.TransactionDB">
+      DTS:DTSID="{40D13BDE-94B6-4628-BAD6-3C0953F9BAC9}"
+      DTS:ObjectName="CFD1CBEA0566569.TransactionDB">
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=5A214E236B64501;Initial Catalog=TransactionDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3D5E2F63-1AB1-4CEC-874D-7F2CA34675EB}130CCAAEA948594.TransactionDB;" />
+          DTS:ConnectionString="Data Source=CFD1CBEA0566569;Initial Catalog=TransactionDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{40D13BDE-94B6-4628-BAD6-3C0953F9BAC9}CFD1CBEA0566569.TransactionDB;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
       DTS:CreationName="EXCEL"
-      DTS:DTSID="{034A0738-6C22-4056-AADF-9E03AEA9D50B}"
+      DTS:DTSID="{3545D7A1-7522-4BFD-B2E3-87D4CB0D55C2}"
       DTS:ObjectName="Excel Connection Manager">
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Inputs\LegacyTransactions.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\Administrator\Desktop\SSIS_Case_Study\Inputs\LegacyTransactions.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager- Output]"
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
       DTS:CreationName="FLATFILE"
-      DTS:DTSID="{89D69F69-FD82-45F2-8916-131CD34FBD8D}"
-      DTS:ObjectName="Flat File Connection Manager- Output">
+      DTS:DTSID="{7C92A1CB-43A5-41E7-8549-4525118DA1E7}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">"C:\\Users\\Administrator\\Desktop\\SSIS_Case_Study\\Outputs\\Transactions_"+
+(DT_STR,4,1252)YEAR(GETDATE())+
+RIGHT("0" + (DT_STR,2,1252)MONTH(GETDATE()),2)+
+RIGHT("0" + (DT_STR,2,1252)DAY(GETDATE()),2)+
+".csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -54,7 +60,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Outputs\ConsolidatedTransaction.csv">
+          DTS:ConnectionString="C:\Users\Administrator\Desktop\SSIS_Case_Study\Outputs\Transactions_20260724.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -63,7 +69,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="MaskedCard"
-              DTS:DTSID="{EBC659EA-A44F-40E1-A386-49850530E11C}"
+              DTS:DTSID="{A3F7C31E-86E9-4445-8A58-9F761CE5EEEA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -72,7 +78,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TxnDate"
-              DTS:DTSID="{8F3CE9BC-CBBD-4AA1-9657-158C675CCD78}"
+              DTS:DTSID="{CFE52C0C-457B-402A-9C0D-04222D7F8985}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -81,7 +87,16 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Amount"
-              DTS:DTSID="{11977AD8-966A-4B78-AD4E-76472AC43652}"
+              DTS:DTSID="{C64EE7AC-F858-421B-BB45-5964DFB13E34}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerID"
+              DTS:DTSID="{E2FA53D8-7353-4419-8366-DE5781F39329}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -89,8 +104,8 @@
               DTS:MaximumWidth="50"
               DTS:DataType="129"
               DTS:TextQualified="True"
-              DTS:ObjectName="CustomerID"
-              DTS:DTSID="{518BEDBA-2870-4A98-A16F-124D8A21D580}"
+              DTS:ObjectName="SourceSystem"
+              DTS:DTSID="{5709D83C-C299-4922-902D-E92876818558}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -333,8 +348,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Load_Core\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
-                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerID="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -387,7 +402,7 @@
                       refId="Package\DFT_Load_Core\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CardNumber]"
                       codePage="1252"
                       dataType="str"
-                      length="16"
+                      length="20"
                       name="CardNumber" />
                     <externalMetadataColumn
                       refId="Package\DFT_Load_Core\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TxnDate]"
@@ -488,8 +503,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Load_Core\OLE DB Source.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
-                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerID="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -560,7 +575,7 @@
                       refId="Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CardNumber]"
                       codePage="1252"
                       dataType="str"
-                      length="16"
+                      length="20"
                       name="CardNumber" />
                     <externalMetadataColumn
                       refId="Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TxnDate]"
@@ -594,7 +609,7 @@
                       refId="Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
                       codePage="1252"
                       dataType="str"
-                      length="16"
+                      length="20"
                       lineageId="Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
                       name="CardNumber" />
                     <outputColumn
@@ -1073,8 +1088,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Load_Legacy\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
-                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerID="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1125,7 +1140,7 @@
                       refId="Package\DFT_Load_Legacy\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CardNumber]"
                       codePage="1252"
                       dataType="str"
-                      length="16"
+                      length="20"
                       name="CardNumber" />
                     <externalMetadataColumn
                       refId="Package\DFT_Load_Legacy\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TxnDate]"
@@ -1370,28 +1385,6 @@
                           name="FriendlyExpression">Amount &lt;= 0 ? "Invalid Amount" : LEN(TRIM(CardNumber)) != 16 ? " Invalid Card Number " : "Unknown Error"</property>
                       </properties>
                     </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[SourceName]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[SourceName]"
-                      name="SourceName"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">""</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">""</property>
-                      </properties>
-                    </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -1479,8 +1472,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Merge_Export\Error Log.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
-                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerID="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1509,18 +1502,19 @@
                       externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
                       lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]" />
                     <inputColumn
-                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[SourceName]"
-                      cachedDataType="wstr"
-                      cachedName="SourceName"
-                      externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[SourceName]"
-                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[SourceName]" />
-                    <inputColumn
                       refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[ErrorrMessage]"
                       cachedDataType="wstr"
                       cachedLength="21"
                       cachedName="ErrorrMessage"
                       externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorMessage]"
                       lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[ErrorrMessage]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[Source]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="Source"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[SourceName]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Source]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1543,12 +1537,12 @@
                     <externalMetadataColumn
                       refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[SourceName]"
                       dataType="wstr"
-                      length="50"
+                      length="20"
                       name="SourceName" />
                     <externalMetadataColumn
                       refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorMessage]"
                       dataType="wstr"
-                      length="50"
+                      length="200"
                       name="ErrorMessage" />
                     <externalMetadataColumn
                       refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorTime]"
@@ -1608,8 +1602,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Merge_Export\Flat File Destination.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager- Output]"
-                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager- Output]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
                   name="FlatFileConnection" />
               </connections>
               <inputs>
@@ -1648,15 +1642,16 @@
                       cachedName="CardNumber"
                       externalMetadataColumnId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[MaskedCard]"
                       lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].Columns[Source]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="Source"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[SourceSystem]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Source]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[MaskedCard]"
-                      codePage="1252"
-                      dataType="str"
-                      length="50"
-                      name="MaskedCard" />
                     <externalMetadataColumn
                       refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[TxnDate]"
                       codePage="1252"
@@ -1675,6 +1670,18 @@
                       dataType="str"
                       length="50"
                       name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[MaskedCard]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MaskedCard" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[SourceSystem]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SourceSystem" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1878,8 +1885,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Merge_Export\SRC_Core.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
-                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerID="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1959,7 +1966,7 @@
                       refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[CardNumber]"
                       codePage="1252"
                       dataType="str"
-                      length="16"
+                      length="20"
                       name="CardNumber" />
                     <externalMetadataColumn
                       refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[TxnDate]"
@@ -1997,7 +2004,7 @@
                       refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
                       codePage="1252"
                       dataType="str"
-                      length="16"
+                      length="20"
                       lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
                       name="CardNumber" />
                     <outputColumn
@@ -2092,8 +2099,8 @@
               <connections>
                 <connection
                   refId="Package\DFT_Merge_Export\SRC_Legacy.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
-                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerID="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[CFD1CBEA0566569.TransactionDB]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -2914,6 +2921,22 @@
           Id="Package\DFT_Merge_Export\SRC_Legacy"
           TopLeft="487,0" />
         <NodeLayout
+          Size="163,42"
+          Id="Package\DFT_Merge_Export\Derived Column 2"
+          TopLeft="507,302" />
+        <NodeLayout
+          Size="123,42"
+          Id="Package\DFT_Merge_Export\Error Log"
+          TopLeft="496,374" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\DFT_Merge_Export\Source Legacy Field"
+          TopLeft="495,99" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\DFT_Merge_Export\Flat File Destination"
+          TopLeft="138,306" />
+        <NodeLayout
           Size="125,42"
           Id="Package\DFT_Merge_Export\SRC_Core"
           TopLeft="153,6" />
@@ -2922,75 +2945,63 @@
           Id="Package\DFT_Merge_Export\Conditional Split"
           TopLeft="316,227" />
         <NodeLayout
-          Size="172,42"
-          Id="Package\DFT_Merge_Export\Flat File Destination"
-          TopLeft="149,296" />
+          Size="121,42"
+          Id="Package\DFT_Merge_Export\Union All"
+          TopLeft="333,146" />
+        <NodeLayout
+          Size="136,42"
+          Id="Package\DFT_Merge_Export\Source Field"
+          TopLeft="109,102" />
         <EdgeLayout
           Id="Package\DFT_Merge_Export.Paths[ValidRow]"
-          TopLeft="393.5,269">
+          TopLeft="369,269">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-158.5,27"
+              EndConnector="-145,37"
               Start="0,0"
-              End="-158.5,19.5">
+              End="-145,29.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,9.5" />
+                    End="0,11.0268199233716" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,9.5"
-                    Point2="0,13.5"
-                    Point3="-4,13.5" />
+                    Point1="0,11.0268199233716"
+                    Point2="0,15.0268199233716"
+                    Point3="-4,15.0268199233716" />
                   <mssgle:LineSegment
-                    End="-154.5,13.5" />
+                    End="-141,15.0268199233716" />
                   <mssgle:CubicBezierSegment
-                    Point1="-154.5,13.5"
-                    Point2="-158.5,13.5"
-                    Point3="-158.5,17.5" />
+                    Point1="-141,15.0268199233716"
+                    Point2="-145,15.0268199233716"
+                    Point3="-145,19.0268199233716" />
                   <mssgle:LineSegment
-                    End="-158.5,19.5" />
+                    End="-145,29.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-100.3922265625,18.5,42.284453125,9.7490234375"
+              BoundingBox="-93.6422265625,20.0268199233716,42.284453125,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="136,42"
-          Id="Package\DFT_Merge_Export\Source Field"
-          TopLeft="109,102" />
         <EdgeLayout
-          Id="Package\DFT_Merge_Export.Paths[OLE DB Source Output]"
-          TopLeft="215.5,48">
+          Id="Package\DFT_Merge_Export.Paths[Union All Output 1]"
+          TopLeft="393.5,188">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-38.5,54"
+              EndConnector="0,39"
               Start="0,0"
-              End="-38.5,46.5">
+              End="0,31.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,23"
-                    Point2="0,27"
-                    Point3="-4,27" />
-                  <mssgle:LineSegment
-                    End="-34.5,27" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-34.5,27"
-                    Point2="-38.5,27"
-                    Point3="-38.5,31" />
-                  <mssgle:LineSegment
-                    End="-38.5,46.5" />
+                    End="0,31.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2999,10 +3010,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,42"
-          Id="Package\DFT_Merge_Export\Source Legacy Field"
-          TopLeft="495,99" />
         <EdgeLayout
           Id="Package\DFT_Merge_Export.Paths[OLE DB Source Output1]"
           TopLeft="555,42">
@@ -3037,14 +3044,108 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="163,42"
-          Id="Package\DFT_Merge_Export\Derived Column 2"
-          TopLeft="507,302" />
-        <NodeLayout
-          Size="123,42"
-          Id="Package\DFT_Merge_Export\Error Log"
-          TopLeft="496,374" />
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[OLE DB Source Output]"
+          TopLeft="215.5,48">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-38.5,54"
+              Start="0,0"
+              End="-38.5,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23"
+                    Point2="0,27"
+                    Point3="-4,27" />
+                  <mssgle:LineSegment
+                    End="-34.5,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-34.5,27"
+                    Point2="-38.5,27"
+                    Point3="-38.5,31" />
+                  <mssgle:LineSegment
+                    End="-38.5,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Derived Column Output2]"
+          TopLeft="245,123">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88,44"
+              Start="0,0"
+              End="80.5,44">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="40,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="40,0"
+                    Point2="44,0"
+                    Point3="44,4" />
+                  <mssgle:LineSegment
+                    End="44,40" />
+                  <mssgle:CubicBezierSegment
+                    Point1="44,40"
+                    Point2="44,44"
+                    Point3="48,44" />
+                  <mssgle:LineSegment
+                    End="80.5,44" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Derived Column Output1]"
+          TopLeft="495,120">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-41,47"
+              Start="0,0"
+              End="-33.5,47">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-16.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.5,0"
+                    Point2="-20.5,0"
+                    Point3="-20.5,4" />
+                  <mssgle:LineSegment
+                    End="-20.5,43" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20.5,43"
+                    Point2="-20.5,47"
+                    Point3="-24.5,47" />
+                  <mssgle:LineSegment
+                    End="-33.5,47" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT_Merge_Export.Paths[Derived Column Output]"
           TopLeft="588.5,344">
@@ -3115,100 +3216,6 @@
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="121,42"
-          Id="Package\DFT_Merge_Export\Union All"
-          TopLeft="333,146" />
-        <EdgeLayout
-          Id="Package\DFT_Merge_Export.Paths[Derived Column Output1]"
-          TopLeft="495,120">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-41,47"
-              Start="0,0"
-              End="-33.5,47">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-16.5,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-16.5,0"
-                    Point2="-20.5,0"
-                    Point3="-20.5,4" />
-                  <mssgle:LineSegment
-                    End="-20.5,43" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-20.5,43"
-                    Point2="-20.5,47"
-                    Point3="-24.5,47" />
-                  <mssgle:LineSegment
-                    End="-33.5,47" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DFT_Merge_Export.Paths[Derived Column Output2]"
-          TopLeft="245,123">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="88,44"
-              Start="0,0"
-              End="80.5,44">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="40,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="40,0"
-                    Point2="44,0"
-                    Point3="44,4" />
-                  <mssgle:LineSegment
-                    End="44,40" />
-                  <mssgle:CubicBezierSegment
-                    Point1="44,40"
-                    Point2="44,44"
-                    Point3="48,44" />
-                  <mssgle:LineSegment
-                    End="80.5,44" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DFT_Merge_Export.Paths[Union All Output 1]"
-          TopLeft="393.5,188">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39"
-              Start="0,0"
-              End="0,31.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -3226,7 +3233,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT_Merge_Export\SRC_Core">
+    design-time-name="Package\DFT_Merge_Export\Error Log">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3239,7 +3246,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT_Merge_Export\Error Log">
+    design-time-name="Package\DFT_Merge_Export\SRC_Core">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
