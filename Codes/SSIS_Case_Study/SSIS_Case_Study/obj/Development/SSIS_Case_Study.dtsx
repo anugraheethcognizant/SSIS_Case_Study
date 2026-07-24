@@ -11,8 +11,8 @@
   DTS:LocaleID="16393"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="8"
-  DTS:VersionGUID="{05A00255-9671-4B4B-A28B-4CFFC0EACD28}">
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{DDC6DF79-E64E-45D9-8FAF-3FC58341A32B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -25,7 +25,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=130CCAAEA948594;Initial Catalog=TransactionDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{3D5E2F63-1AB1-4CEC-874D-7F2CA34675EB}130CCAAEA948594.TransactionDB;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=5A214E236B64501;Initial Catalog=TransactionDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3D5E2F63-1AB1-4CEC-874D-7F2CA34675EB}130CCAAEA948594.TransactionDB;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -37,7 +37,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\Administrator\Desktop\SSIS_CASE_STUDY\Inputs\LegacyTransactions.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Inputs\LegacyTransactions.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -54,7 +54,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\Users\Administrator\Desktop\SSIS_CASE_STUDY\Outputs\ConsolidatedTransaction.csv">
+          DTS:ConnectionString="C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Outputs\ConsolidatedTransaction.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -63,7 +63,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="MaskedCard"
-              DTS:DTSID="{F06DC35C-233C-4DDC-933E-17CDB46A34FB}"
+              DTS:DTSID="{EBC659EA-A44F-40E1-A386-49850530E11C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -72,7 +72,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="TxnDate"
-              DTS:DTSID="{0F621CFF-AE59-4EFD-8466-6E6B2A05E9B1}"
+              DTS:DTSID="{8F3CE9BC-CBBD-4AA1-9657-158C675CCD78}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -81,7 +81,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Amount"
-              DTS:DTSID="{5197D57A-EC3E-42F0-91F9-220B001687F8}"
+              DTS:DTSID="{11977AD8-966A-4B78-AD4E-76472AC43652}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -90,7 +90,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="CustomerID"
-              DTS:DTSID="{503125A5-84BF-4E6A-BADA-C6A4EB41D0A3}"
+              DTS:DTSID="{518BEDBA-2870-4A98-A16F-124D8A21D580}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -128,7 +128,7 @@
                     <inputColumn
                       refId="Package\DFT_Load_Core\Data Conversion.Inputs[Data Conversion Input].Columns[MaskedCard]"
                       cachedDataType="wstr"
-                      cachedLength="16"
+                      cachedLength="28"
                       cachedName="MaskedCard"
                       lineageId="Package\DFT_Load_Core\Derived Column.Outputs[Derived Column Output].Columns[MaskedCard]" />
                   </inputColumns>
@@ -228,7 +228,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="16"
+                      length="28"
                       lineageId="Package\DFT_Load_Core\Derived Column.Outputs[Derived Column Output].Columns[MaskedCard]"
                       name="MaskedCard"
                       truncationRowDisposition="FailComponent">
@@ -237,13 +237,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[REPLICATE]("*",12) + [RIGHT](#{Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Output].Columns[CardNumber]},4)</property>
+                          name="Expression">[REPLICATE]("*",12) + [RIGHT](#{Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Output].Columns[CardNumber]},[LEN](#{Package\DFT_Load_Core\OLE DB Source.Outputs[OLE DB Source Output].Columns[CardNumber]}) - 12)</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">REPLICATE("*",12) + RIGHT(CardNumber,4)</property>
+                          name="FriendlyExpression">REPLICATE("*",12) + RIGHT(CardNumber,LEN(CardNumber) - 12)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -683,7 +683,7 @@
                     <inputColumn
                       refId="Package\DFT_Load_Legacy\Data Conversion.Inputs[Data Conversion Input].Columns[MaskedCard]"
                       cachedDataType="wstr"
-                      cachedLength="16"
+                      cachedLength="267"
                       cachedName="MaskedCard"
                       lineageId="Package\DFT_Load_Legacy\Derived Column.Outputs[Derived Column Output].Columns[MaskedCard]" />
                     <inputColumn
@@ -709,7 +709,7 @@
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="16"
+                      length="20"
                       lineageId="Package\DFT_Load_Legacy\Data Conversion.Outputs[Data Conversion Output].Columns[MaskedCard_STR]"
                       name="MaskedCard_STR"
                       truncationRowDisposition="FailComponent">
@@ -810,7 +810,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="16"
+                      length="267"
                       lineageId="Package\DFT_Load_Legacy\Derived Column.Outputs[Derived Column Output].Columns[MaskedCard]"
                       name="MaskedCard"
                       truncationRowDisposition="FailComponent">
@@ -819,13 +819,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[REPLICATE]("*",12) + [RIGHT](#{Package\DFT_Load_Legacy\Excel Source.Outputs[Excel Source Output].Columns[CardNumber]},4)</property>
+                          name="Expression">[REPLICATE]("*",12) + [RIGHT](#{Package\DFT_Load_Legacy\Excel Source.Outputs[Excel Source Output].Columns[CardNumber]},[LEN](#{Package\DFT_Load_Legacy\Excel Source.Outputs[Excel Source Output].Columns[CardNumber]}) - 12)</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">REPLICATE("*",12) + RIGHT(CardNumber,4)</property>
+                          name="FriendlyExpression">REPLICATE("*",12) + RIGHT(CardNumber,LEN(CardNumber) - 12)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -1102,7 +1102,7 @@
                       refId="Package\DFT_Load_Legacy\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MaskedCard_STR]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="16"
+                      cachedLength="20"
                       cachedName="MaskedCard_STR"
                       externalMetadataColumnId="Package\DFT_Load_Legacy\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CardNumber]"
                       lineageId="Package\DFT_Load_Legacy\Data Conversion.Outputs[Data Conversion Output].Columns[MaskedCard_STR]" />
@@ -1208,7 +1208,1376 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <pipeline
-          version="1" />
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Merge_Export\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input].Columns[CardNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CardNumber"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\Conditional Split.Outputs[ValidRow]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="ValidRow"
+                  synchronousInputId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]} &gt; 0 &amp;&amp; [LEN]([TRIM](#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]})) == 16</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Amount &gt; 0 &amp;&amp; LEN(TRIM(CardNumber)) == 16</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\Derived Column 2"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column 2"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Derived Column 2.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Derived Column 2.Inputs[Derived Column Input].Columns[CardNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CardNumber"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Derived Column 2.Inputs[Derived Column Input].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Derived Column 2.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[ErrorrMessage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="21"
+                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[ErrorrMessage]"
+                      name="ErrorrMessage"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]} &lt;= 0 ? "Invalid Amount" : [LEN]([TRIM](#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]})) != 16 ? " Invalid Card Number " : "Unknown Error"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">Amount &lt;= 0 ? "Invalid Amount" : LEN(TRIM(CardNumber)) != 16 ? " Invalid Card Number " : "Unknown Error"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[SourceName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[SourceName]"
+                      name="SourceName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">""</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">""</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Derived Column 2.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\Error Log"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Error Log"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Error_Log]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Merge_Export\Error Log.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[CardNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CardNumber"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[CardNumber]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[CustomerID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CustomerID"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[SourceName]"
+                      cachedDataType="wstr"
+                      cachedName="SourceName"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[SourceName]"
+                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[SourceName]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].Columns[ErrorrMessage]"
+                      cachedDataType="wstr"
+                      cachedLength="21"
+                      cachedName="ErrorrMessage"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorMessage]"
+                      lineageId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output].Columns[ErrorrMessage]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorID]"
+                      dataType="i4"
+                      name="ErrorID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="CardNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[SourceName]"
+                      dataType="wstr"
+                      length="50"
+                      name="SourceName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorMessage]"
+                      dataType="wstr"
+                      length="50"
+                      name="ErrorMessage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input].ExternalColumns[ErrorTime]"
+                      dataType="dbTimeStamp"
+                      name="ErrorTime" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\Error Log.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Error Log.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Error Log.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Error Log.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\Flat File Destination"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="16393"
+              name="Flat File Destination"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Merge_Export\Flat File Destination.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager- Output]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager- Output]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].Columns[TxnDate]"
+                      cachedDataType="dbDate"
+                      cachedName="TxnDate"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[TxnDate]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[TxnDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[Amount]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].Columns[CustomerID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CustomerID"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]" />
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].Columns[CardNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CardNumber"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[MaskedCard]"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[MaskedCard]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MaskedCard" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[TxnDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TxnDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[Amount]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Amount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CustomerID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\Source Field"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Source Field"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Source Field.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Source Field.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Output].Columns[Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="7"
+                      lineageId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Output].Columns[Source]"
+                      name="Source"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Core_DB"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Core_DB"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Source Field.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\Source Legacy Field"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Source Legacy Field"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Source Legacy Field.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Source Legacy Field.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Output].Columns[Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="12"
+                      lineageId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Output].Columns[Source]"
+                      name="Source"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Legacy_Excel"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Legacy_Excel"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Merge_Export\Source Legacy Field.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\SRC_Core"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Core"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Core_Transactions]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Merge_Export\SRC_Core.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[StageID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[StageID]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[StageID]"
+                      name="StageID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[CardNumber]"
+                      length="16"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[CardNumber]"
+                      name="CardNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[TxnDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[TxnDate]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[TxnDate]"
+                      name="TxnDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[Amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[Amount]"
+                      name="Amount"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[StageID]"
+                      dataType="i4"
+                      name="StageID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="16"
+                      name="CardNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[TxnDate]"
+                      dataType="dbDate"
+                      name="TxnDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      dataType="numeric"
+                      name="Amount"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[StageID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[StageID]"
+                      name="StageID" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="16"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
+                      name="CardNumber" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[TxnDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[TxnDate]"
+                      name="TxnDate" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      name="Amount"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\SRC_Legacy"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Legacy"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Legacy_Transactions]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Merge_Export\SRC_Legacy.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[130CCAAEA948594.TransactionDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[StageID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[StageID]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[StageID]"
+                      name="StageID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[CardNumber]"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[CardNumber]"
+                      name="CardNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[TxnDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[TxnDate]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[TxnDate]"
+                      name="TxnDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[Amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[Amount]"
+                      name="Amount"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[StageID]"
+                      dataType="i4"
+                      name="StageID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="CardNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[TxnDate]"
+                      dataType="dbDate"
+                      name="TxnDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      dataType="numeric"
+                      name="Amount"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[StageID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[StageID]"
+                      name="StageID" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[CardNumber]"
+                      name="CardNumber" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[TxnDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[TxnDate]"
+                      name="TxnDate" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      name="Amount"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Merge_Export\Union All"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[StageID]"
+                      cachedDataType="i4"
+                      cachedName="StageID"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[StageID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[StageID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[CardNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CardNumber"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[CardNumber]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[TxnDate]"
+                      cachedDataType="dbDate"
+                      cachedName="TxnDate"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[TxnDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[TxnDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[Amount]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[CustomerID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CustomerID"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[CustomerID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[LoadDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadDate"
+                      lineageId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output].Columns[LoadDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[LoadDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1].Columns[Source]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="Source"
+                      lineageId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Output].Columns[Source]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Source]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[StageID]"
+                      cachedDataType="i4"
+                      cachedName="StageID"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[StageID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[StageID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[CardNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="16"
+                      cachedName="CardNumber"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[CardNumber]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[TxnDate]"
+                      cachedDataType="dbDate"
+                      cachedName="TxnDate"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[TxnDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[TxnDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[Amount]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[CustomerID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="CustomerID"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[CustomerID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[LoadDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadDate"
+                      lineageId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output].Columns[LoadDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[LoadDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2].Columns[Source]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="Source"
+                      lineageId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Output].Columns[Source]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Source]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[StageID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[StageID]"
+                      name="StageID" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CardNumber]"
+                      name="CardNumber" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[TxnDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[TxnDate]"
+                      name="TxnDate" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Amount]"
+                      name="Amount"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Source]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1].Columns[Source]"
+                      name="Source" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Merge_Export.Paths[Conditional Split Default Output]"
+              endId="Package\DFT_Merge_Export\Derived Column 2.Inputs[Derived Column Input]"
+              name="Conditional Split Default Output"
+              startId="Package\DFT_Merge_Export\Conditional Split.Outputs[Conditional Split Default Output]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[Derived Column Output]"
+              endId="Package\DFT_Merge_Export\Error Log.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_Merge_Export\Derived Column 2.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[Derived Column Output1]"
+              endId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\DFT_Merge_Export\Source Legacy Field.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[Derived Column Output2]"
+              endId="Package\DFT_Merge_Export\Union All.Inputs[Union All Input 2]"
+              name="Derived Column Output"
+              startId="Package\DFT_Merge_Export\Source Field.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Merge_Export\Source Field.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Merge_Export\SRC_Core.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[OLE DB Source Output1]"
+              endId="Package\DFT_Merge_Export\Source Legacy Field.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Merge_Export\SRC_Legacy.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[Union All Output 1]"
+              endId="Package\DFT_Merge_Export\Conditional Split.Inputs[Conditional Split Input]"
+              name="Union All Output 1"
+              startId="Package\DFT_Merge_Export\Union All.Outputs[Union All Output 1]" />
+            <path
+              refId="Package\DFT_Merge_Export.Paths[ValidRow]"
+              endId="Package\DFT_Merge_Export\Flat File Destination.Inputs[Flat File Destination Input]"
+              name="ValidRow"
+              startId="Package\DFT_Merge_Export\Conditional Split.Outputs[ValidRow]" />
+          </paths>
+        </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -1305,7 +2674,7 @@
     design-time-name="Package\DFT_Load_Core">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="154,42"
           Id="Package\DFT_Load_Core\Derived Column"
@@ -1341,9 +2710,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1365,9 +2732,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-8,32.75,16,16"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1389,9 +2754,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1427,7 +2790,11 @@
     design-time-name="Package\DFT_Load_Legacy">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT_Load_Legacy\OLE DB Destination"
+          TopLeft="214,350" />
         <NodeLayout
           Size="139,42"
           Id="Package\DFT_Load_Legacy\Excel Source"
@@ -1436,6 +2803,10 @@
           Size="154,42"
           Id="Package\DFT_Load_Legacy\Derived Column"
           TopLeft="217,147" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\DFT_Load_Legacy\Data Conversion"
+          TopLeft="220,260" />
         <EdgeLayout
           Id="Package\DFT_Load_Legacy.Paths[Excel Source Output]"
           TopLeft="291.75,92">
@@ -1458,10 +2829,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="156,42"
-          Id="Package\DFT_Load_Legacy\Data Conversion"
-          TopLeft="220,260" />
         <EdgeLayout
           Id="Package\DFT_Load_Legacy.Paths[Derived Column Output]"
           TopLeft="296,189">
@@ -1481,13 +2848,11 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-8,23.75,16,16"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="171,42"
-          Id="Package\DFT_Load_Legacy\OLE DB Destination"
-          TopLeft="214,350" />
         <EdgeLayout
           Id="Package\DFT_Load_Legacy.Paths[Data Conversion Output]"
           TopLeft="298.75,302">
@@ -1514,7 +2879,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT_Load_Legacy\Excel Source">
+    design-time-name="Package\DFT_Load_Legacy\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1527,7 +2892,354 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT_Load_Legacy\OLE DB Destination">
+    design-time-name="Package\DFT_Load_Legacy\Excel Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Merge_Export">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136,42"
+          Id="Package\DFT_Merge_Export\SRC_Legacy"
+          TopLeft="487,0" />
+        <NodeLayout
+          Size="125,42"
+          Id="Package\DFT_Merge_Export\SRC_Core"
+          TopLeft="153,6" />
+        <NodeLayout
+          Size="155,42"
+          Id="Package\DFT_Merge_Export\Conditional Split"
+          TopLeft="316,227" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\DFT_Merge_Export\Flat File Destination"
+          TopLeft="149,296" />
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[ValidRow]"
+          TopLeft="393.5,269">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-158.5,27"
+              Start="0,0"
+              End="-158.5,19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.5"
+                    Point2="0,13.5"
+                    Point3="-4,13.5" />
+                  <mssgle:LineSegment
+                    End="-154.5,13.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-154.5,13.5"
+                    Point2="-158.5,13.5"
+                    Point3="-158.5,17.5" />
+                  <mssgle:LineSegment
+                    End="-158.5,19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-100.3922265625,18.5,42.284453125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="136,42"
+          Id="Package\DFT_Merge_Export\Source Field"
+          TopLeft="109,102" />
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[OLE DB Source Output]"
+          TopLeft="215.5,48">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-38.5,54"
+              Start="0,0"
+              End="-38.5,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23"
+                    Point2="0,27"
+                    Point3="-4,27" />
+                  <mssgle:LineSegment
+                    End="-34.5,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-34.5,27"
+                    Point2="-38.5,27"
+                    Point3="-38.5,31" />
+                  <mssgle:LineSegment
+                    End="-38.5,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172,42"
+          Id="Package\DFT_Merge_Export\Source Legacy Field"
+          TopLeft="495,99" />
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[OLE DB Source Output1]"
+          TopLeft="555,42">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="26,57"
+              Start="0,0"
+              End="26,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5"
+                    Point2="0,28.5"
+                    Point3="4,28.5" />
+                  <mssgle:LineSegment
+                    End="22,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22,28.5"
+                    Point2="26,28.5"
+                    Point3="26,32.5" />
+                  <mssgle:LineSegment
+                    End="26,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="163,42"
+          Id="Package\DFT_Merge_Export\Derived Column 2"
+          TopLeft="507,302" />
+        <NodeLayout
+          Size="123,42"
+          Id="Package\DFT_Merge_Export\Error Log"
+          TopLeft="496,374" />
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Derived Column Output]"
+          TopLeft="588.5,344">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-31,30"
+              Start="0,0"
+              End="-31,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11"
+                    Point2="0,15"
+                    Point3="-4,15" />
+                  <mssgle:LineSegment
+                    End="-27,15" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-27,15"
+                    Point2="-31,15"
+                    Point3="-31,19" />
+                  <mssgle:LineSegment
+                    End="-31,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Conditional Split Default Output]"
+          TopLeft="418,269">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="170.5,33"
+              Start="0,0"
+              End="170.5,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.40229885057471" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.40229885057471"
+                    Point2="0,13.4022988505747"
+                    Point3="4,13.4022988505747" />
+                  <mssgle:LineSegment
+                    End="166.5,13.4022988505747" />
+                  <mssgle:CubicBezierSegment
+                    Point1="166.5,13.4022988505747"
+                    Point2="170.5,13.4022988505747"
+                    Point3="170.5,17.4022988505747" />
+                  <mssgle:LineSegment
+                    End="170.5,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="14.63609375,18.4022988505747,141.2278125,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="121,42"
+          Id="Package\DFT_Merge_Export\Union All"
+          TopLeft="333,146" />
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Derived Column Output1]"
+          TopLeft="495,120">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-41,47"
+              Start="0,0"
+              End="-33.5,47">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-16.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.5,0"
+                    Point2="-20.5,0"
+                    Point3="-20.5,4" />
+                  <mssgle:LineSegment
+                    End="-20.5,43" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20.5,43"
+                    Point2="-20.5,47"
+                    Point3="-24.5,47" />
+                  <mssgle:LineSegment
+                    End="-33.5,47" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Derived Column Output2]"
+          TopLeft="245,123">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88,44"
+              Start="0,0"
+              End="80.5,44">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="40,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="40,0"
+                    Point2="44,0"
+                    Point3="44,4" />
+                  <mssgle:LineSegment
+                    End="44,40" />
+                  <mssgle:CubicBezierSegment
+                    Point1="44,40"
+                    Point2="44,44"
+                    Point3="48,44" />
+                  <mssgle:LineSegment
+                    End="80.5,44" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Merge_Export.Paths[Union All Output 1]"
+          TopLeft="393.5,188">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39"
+              Start="0,0"
+              End="0,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Merge_Export\SRC_Legacy">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Merge_Export\SRC_Core">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Merge_Export\Error Log">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

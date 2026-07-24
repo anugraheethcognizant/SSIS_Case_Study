@@ -2,13 +2,13 @@
 <BuildLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <ProjectInfo>
     <Name>SSIS_Case_Study</Name>
-    <LastWriteTime>2026-07-23T23:45:53.0449911Z</LastWriteTime>
+    <LastWriteTime>2026-07-24T01:54:43.6629747Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
     <ProjectBuildItemInfo>
       <Name>SSIS_Case_Study.dtsx</Name>
-      <LastWriteTime>2026-07-23T23:51:21.6033859Z</LastWriteTime>
+      <LastWriteTime>2026-07-24T03:13:44.026058Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
   </LastBuildInfos>

@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">130CCAAEA948594</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAa635PQzGaECy8Jye+VsGigAAAAACAAAAAAAQZgAAAAEAACAAAAAISpOCq3/iXT8kOEeQpiuzUCLbL0CirN49rieJZniQuQAAAAAOgAAAAAIAACAAAADoRf4AgXEhQQ4rRHIBJ43OTJQlMWqf6cSvf7Kb7+0jI5AAAABUlTp7jhWf4Cd5rI+xnkgWGzf/xGyh01x2npA8kiVcpAhcz7zeIjPf6FiLPWwN5URhxZ7LIP7eZ9Ogm5LTGCAkDZjBhCNIewCqFnQ7EETFfYg2lyJ+6TqrGGt4maWyEPx73lof0tCW9AIB/LJyrGNlwYjuxGPYRScHir9tgPlBeO5gJzTAnZG+PL6KGMzszatAAAAATzyyMMPD7kfsHr1l+e32H9kuhzcORPRE5RikGdE0I+bjzm6y2+x8LM3FDgwxjMLb2cWsI8gF15IVq7tfhdEzZA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAvSl4IHNZsEO8O3y6tg68bgAAAAACAAAAAAAQZgAAAAEAACAAAABywZovoaYkZbbxKArj82hvL+NqvT+e2GocFk2c/pNY1QAAAAAOgAAAAAIAACAAAAAui+/YBXlz8iyWzig7ZUi07il66cFwHqvck0b3UkcSOZAAAACaohsUClCYt++qH9esPecGirT8vYw/3Hu5eRnhw1qx6ZiW4aLfY8RV8YmiLagrRAxo7PxJ0lpv2xDA+pQZ/i06gy89zMPNORY9jQ+8He2LU+SB0YLHohc0ts8v8kHuw+9GtMdl0pg739gxi7pZC8K4SoKzloB+xqGn3XSwyPTK9LETY4aae96MLDrjvQUcJKdAAAAAFhKKlP2pOd4DXalCWEN6k0wOCcVB1Yxg9ODfk+ILAkT43Kj0dU9KoLjqUa9DGIgnfcpvELDGRBXyIxzfjt+cOQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -42,10 +42,10 @@
                 <SSIS:Property SSIS:Name="Name">Package</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">24</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{05A00255-9671-4B4B-A28B-4CFFC0EACD28}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{DDC6DF79-E64E-45D9-8FAF-3FC58341A32B}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -78,7 +78,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Data Source=130CCAAEA948594;Initial Catalog=TransactionDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{3D5E2F63-1AB1-4CEC-874D-7F2CA34675EB}130CCAAEA948594.TransactionDB;Auto Translate=False;</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Data Source=5A214E236B64501;Initial Catalog=TransactionDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3D5E2F63-1AB1-4CEC-874D-7F2CA34675EB}130CCAAEA948594.TransactionDB;</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -182,7 +182,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">130CCAAEA948594</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">5A214E236B64501</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -226,7 +226,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\Administrator\Desktop\SSIS_CASE_STUDY\Inputs\LegacyTransactions.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Inputs\LegacyTransactions.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -241,7 +241,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\Administrator\Desktop\SSIS_CASE_STUDY\Inputs\LegacyTransactions.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Inputs\LegacyTransactions.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -314,7 +314,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\Administrator\Desktop\SSIS_CASE_STUDY\Inputs\LegacyTransactions.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Inputs\LegacyTransactions.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -403,7 +403,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\Administrator\Desktop\SSIS_CASE_STUDY\Outputs\ConsolidatedTransaction.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\Users\Administrator\Desktop\SSIS_Case_Study\SSIS_Case_Study\Outputs\ConsolidatedTransaction.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
